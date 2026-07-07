@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Virtual environments
+.venv/
+.geo/
+env/
+
+# Experiments
+experiments/*/checkpoints/
+experiments/*/runs/
+experiments/*/logs/
+*.pth
+
+# TensorBoard
+runs/
+
+# VS Code
+.vscode/
+
+# PyTorch
+*.pt
+*.pth

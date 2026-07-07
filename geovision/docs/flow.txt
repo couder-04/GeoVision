@@ -1,0 +1,57 @@
+Upload satellite image
+
+↓
+
+AI predicts land type
+
+↓
+
+Shows confidence
+
+↓
+
+Highlights important regions (Grad-CAM)
+
+↓
+
+Retrieves 10 similar satellite images
+
+↓
+
+Displays statistics
+
+↓
+
+Stores prediction history
+
+↓
+
+Provides downloadable report
+
+
+day 1
+│
+├── RGB EuroSAT
+├── Data preprocessing
+├── EfficientNet
+└── Baseline results
+        ↓
+day 2
+│
+├── Explainability
+├── FAISS retrieval
+├── FastAPI
+└── Dashboard
+        ↓
+day 3
+│
+├── Deployment
+├── Docker
+└── Documentation
+        ↓
+day 4 (Research Extension)
+│
+├── EuroSATallBands
+├── 13-channel model
+├── RGB vs Multispectral comparison
+└── Performance analysis

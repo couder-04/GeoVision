@@ -1,0 +1,7 @@
+model:
+  name: efficientnet_v2_s
+  pretrained: true
+  num_classes: 10
+
+experiment:
+  name: efficientnetv2_s

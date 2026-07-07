@@ -1,0 +1,12 @@
+model:
+  name: dinov2_vits14
+
+  weights: DEFAULT
+
+  mode: linear_probe
+  # linear_probe | finetune
+
+  num_classes: 10
+
+experiment:
+  name: dinov2_vits14_linear

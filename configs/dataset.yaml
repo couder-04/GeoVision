@@ -1,0 +1,54 @@
+dataset:
+  name: EuroSAT
+
+  train_csv: data/splits/train.csv
+  val_csv: data/splits/val.csv
+  test_csv: data/splits/test.csv
+
+  image_dir: data/IMAGES
+  label_map: data/label_map.json
+
+  num_classes: 10
+
+image:
+  size: 224
+  channels: 3
+  interpolation: bicubic
+
+normalization:
+  mean:
+    - 0.34476709365844727
+    - 0.38062039017677307
+    - 0.4080753028392792
+
+  std:
+    - 0.08856315165758133
+    - 0.06224123015999794
+    - 0.05222560465335846
+
+augmentation:
+
+  random_resized_crop:
+    scale: [0.8, 1.0]
+    ratio: [0.9, 1.1]
+
+  horizontal_flip:
+    p: 0.5
+
+  vertical_flip:
+    p: 0.5
+
+  rotation:
+    degrees: [-20, 20]
+
+  color_jitter:
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.05
+
+  random_erasing:
+    p: 0.25
+    scale: [0.02, 0.08]
+    value: random
+

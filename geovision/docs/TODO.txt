@@ -1,0 +1,424 @@
+🚀 Phase 1 — Build the Core Training Pipeline ⭐⭐⭐⭐⭐
+
+Goal: Build one pipeline that can train any CNN.
+
+Notebook
+
+02_resnet18.ipynb
+
+Sections
+
+1. Imports
+
+torch
+torchvision
+numpy
+matplotlib
+yaml
+tensorboard
+sklearn
+utils
+
+⸻
+
+2. Read Config
+
+Load
+
+configs/resnet18.yaml
+
+Contains
+
+model:
+    resnet18
+training:
+    epochs:30
+optimizer:
+    lr:1e-4
+
+No hardcoded hyperparameters.
+
+⸻
+
+3. Set Seed
+
+set_seed(42)
+
+Every experiment becomes reproducible.
+
+⸻
+
+4. Logger
+
+Start
+
+experiments/resnet18/logs/training.log
+
+Every epoch
+
+Epoch 1
+Train Loss
+Validation Loss
+Accuracy
+Learning Rate
+
+⸻
+
+5. TensorBoard
+
+Store inside
+
+experiments/resnet18/runs/
+
+Log
+
+* Train Loss
+* Validation Loss
+* Validation Accuracy
+* Learning Rate
+
+⸻
+
+6. Dataset
+
+Load
+
+train.csv
+val.csv
+test.csv
+
+Apply
+
+Train Transform
+Validation Transform
+
+Create
+
+Train Loader
+Validation Loader
+
+⸻
+
+7. Visualize Batch
+
+Before training
+
+Display
+
+16 augmented images
+
+This catches preprocessing bugs immediately.
+
+⸻
+
+8. Model Factory
+
+Instead of
+
+resnet18(...)
+
+Use
+
+get_model(cfg)
+
+Internally
+
+ResNet18
+EfficientNet
+ConvNeXt
+
+⸻
+
+9. Loss
+
+Initially
+
+CrossEntropyLoss
+
+Later you can experiment with:
+
+* Label smoothing
+* Class weights
+* Focal loss
+
+⸻
+
+10. Optimizer
+
+AdamW
+
+⸻
+
+11. Scheduler
+
+CosineAnnealingLR
+
+⸻
+
+12. Training Loop
+
+Every epoch
+
+forward
+↓
+loss
+↓
+backward
+↓
+optimizer.step()
+
+Record
+
+Train Loss
+Train Accuracy
+
+⸻
+
+13. Validation Loop
+
+model.eval()
+torch.no_grad()
+
+Compute
+
+Validation Loss
+Accuracy
+Precision
+Recall
+F1
+
+⸻
+
+14. Save Best Model
+
+experiments/
+resnet18/
+checkpoints/
+best.pth
+last.pth
+
+Save
+
+history.json
+
+Save
+
+config.yaml
+
+⸻
+
+15. Final Test Evaluation
+
+After training
+
+Load
+
+best.pth
+
+Run on
+
+test.csv
+
+Generate
+
+* Accuracy
+* Precision
+* Recall
+* F1
+* Confusion Matrix
+* Classification Report
+
+⸻
+
+🚀 Phase 2 — Benchmark Models
+
+Now the fun starts.
+
+⸻
+
+Notebook
+
+03_efficientnet_b0.ipynb
+
+Nothing changes except
+
+model:
+    efficientnet_b0
+
+Everything else remains identical.
+
+⸻
+
+Next
+
+04_efficientnetv2_s.ipynb
+
+⸻
+
+Next
+
+05_convnext_tiny.ipynb
+
+At this point you’ll have four trained models.
+
+⸻
+
+🚀 Phase 3 — Model Comparison
+
+Notebook
+
+06_model_comparison.ipynb
+
+Create a benchmark table like:
+
+Model	Params	Accuracy	Precision	Recall	F1	Train Time	Inference Time
+ResNet18							
+EfficientNet-B0							
+EfficientNetV2-S							
+ConvNeXt-Tiny							
+
+Also compare:
+
+* Learning curves
+* Confusion matrices
+* Accuracy vs parameters
+* Accuracy vs latency
+
+⸻
+
+🚀 Phase 4 — Explainability
+
+Notebook
+
+07_gradcam.ipynb
+
+For the best model
+
+Generate
+
+Original
+↓
+GradCAM
+↓
+Overlay
+
+Do this for
+
+* Correct predictions
+* Incorrect predictions
+
+Discuss why the model failed.
+
+⸻
+
+🚀 Phase 5 — Inference
+
+Notebook
+
+08_inference.ipynb
+
+Load
+
+best.pth
+
+User uploads image
+
+↓
+
+Prediction
+
+↓
+
+Confidence
+
+↓
+
+GradCAM
+
+⸻
+
+🚀 Phase 6 — Documentation
+
+Update
+
+README.md
+
+Include:
+
+* Project overview
+* Dataset
+* Installation
+* Folder structure
+* Training instructions
+* Results
+* Benchmark table
+* Sample predictions
+* Grad-CAM examples
+* Future work
+
+Add images from docs/.
+
+⸻
+
+🚀 Phase 7 — Future Extensions (Optional)
+
+These are excellent additions after the core project is complete:
+
+1. FAISS Image Retrieval
+
+Upload a satellite image and retrieve the most similar land-use images.
+
+2. FastAPI
+
+Expose your model through a REST API.
+
+3. React Dashboard
+
+Create a simple interface for uploads and predictions.
+
+4. TensorRT / ONNX
+
+Optimize the best model for deployment on your Jetson Thor.
+
+5. Multispectral Extension
+
+Use EuroSATallBands and compare RGB vs. 13-band models.
+
+⸻
+
+Final Deliverables
+
+By the end of the project, you should have:
+
+* ✅ Four trained CNNs (ResNet18, EfficientNet-B0, EfficientNetV2-S, ConvNeXt-Tiny)
+* ✅ Reproducible experiment logs
+* ✅ TensorBoard training curves
+* ✅ Best and last checkpoints
+* ✅ Comprehensive benchmark report
+* ✅ Grad-CAM visualizations
+* ✅ Single-image inference notebook
+* ✅ A polished README with clear results and visuals
+
+⸻
+
+One recommendation about your notebooks
+
+I would make one structural change to reduce maintenance.
+
+Instead of four nearly identical notebooks:
+
+02_resnet18.ipynb
+03_efficientnet_b0.ipynb
+04_efficientnetv2_s.ipynb
+05_convnext_tiny.ipynb
+
+I’d eventually consolidate them into a single training notebook, for example:
+
+02_train.ipynb
+
+and control the model entirely through the YAML config:
+
+model:
+  name: convnext_tiny
+
+The notebook never changes; only the configuration does. This keeps all experiments consistent, minimizes duplicate code, and makes your benchmarking much easier to maintain. Since you’ve already created the four notebooks, you can keep them for now, but as the project grows, a single configurable training notebook will be much cleaner.

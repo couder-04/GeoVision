@@ -1,0 +1,138 @@
+Modules
+
+Module 1 — Image Classification
+
+Train
+
+* EfficientNet-B0
+
+Later upgrade
+
+* ConvNeXt
+* Vision Transformer
+
+Output
+
+Residential
+98.3%
+
+⸻
+
+Module 2 — Explainability
+
+Generate
+
+* Grad-CAM
+
+Output
+
+Highlighted Roads
+Highlighted Buildings
+Highlighted Vegetation
+
+Users understand why the model predicted a class.
+
+⸻
+
+Module 3 — Similar Image Search
+
+Extract embeddings.
+
+Store in
+
+* FAISS
+
+User uploads
+
+Industrial
+
+Return
+
+10 most similar industrial regions
+
+Very impressive for interviews.
+
+⸻
+
+Module 4 — Analytics Dashboard
+
+Show
+
+* Class distribution
+* Confidence histogram
+* Prediction history
+* Dataset statistics
+
+⸻
+
+Module 5 — REST API
+
+Endpoints
+
+POST /predict
+POST /similar
+POST /gradcam
+GET /history
+
+⸻
+
+Module 6 — Database
+
+Store
+
+* image
+* prediction
+* confidence
+* timestamp
+
+⸻
+
+Module 7 — Authentication
+
+Simple
+
+* Login
+* Signup
+
+Optional
+
+* JWT
+
+⸻
+
+Module 8 — Deployment
+
+Deploy
+
+Frontend
+
+* Vercel
+
+Backend
+
+* Railway / Render
+
+Dockerize
+
+⸻
+
+Folder Structure
+
+GeoVisionAI/
+data/
+models/
+training/
+inference/
+gradcam/
+embeddings/
+faiss/
+api/
+frontend/
+database/
+docker/
+tests/
+docs/
+configs/
+checkpoints/
+
+⸻

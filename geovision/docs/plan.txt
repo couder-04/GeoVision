@@ -1,0 +1,118 @@
+Development Plan
+
+Phase 1 — Dataset
+
+* Download EuroSAT
+* Explore classes
+* Data augmentation
+* Create train/validation/test splits
+
+⸻
+
+Phase 2 — Baseline Model
+
+Train
+
+* Simple CNN
+
+Evaluate
+
+* Accuracy
+* Precision
+* Recall
+* F1
+
+⸻
+
+Phase 3 — Better Model
+
+Replace CNN
+
+↓
+
+EfficientNet
+
+↓
+
+ConvNeXt
+
+↓
+
+Vision Transformer
+
+⸻
+
+Phase 4 — Explainability
+
+Integrate
+
+* Grad-CAM
+
+Generate heatmaps for predictions.
+
+⸻
+
+Phase 5 — Similarity Search
+
+Generate embeddings.
+
+Build
+
+Image
+↓
+Encoder
+↓
+512-D vector
+↓
+FAISS
+
+⸻
+
+Phase 6 — Backend
+
+FastAPI
+
+Predict endpoint
+Similarity endpoint
+GradCAM endpoint
+History endpoint
+
+⸻
+
+Phase 7 — Frontend
+
+React
+
+Pages
+
+Home
+Upload
+Prediction
+Analytics
+History
+
+⸻
+
+Phase 8 — Deployment
+
+Docker
+
+GitHub Actions (optional)
+
+Cloud deployment
+
+⸻
+
+
+Improvements
+
+
+* 🛰️ Batch inference on hundreds of satellite tiles
+* 📍 Interactive map using Leaflet or Mapbox where clicking a location runs inference
+* 📄 PDF report generation summarizing predictions and confidence
+* 📈 Experiment tracking with TensorBoard or Weights & Biases
+* 🔄 ONNX export for faster inference
+* ⚡ Model quantization to compare latency and accuracy
+
+⸻
+

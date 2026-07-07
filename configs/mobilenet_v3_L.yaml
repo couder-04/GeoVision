@@ -1,0 +1,7 @@
+model:
+  name: MobileNetV3
+  pretrained: true
+  num_classes: 10
+
+experiment:
+  name: MobileNetV3

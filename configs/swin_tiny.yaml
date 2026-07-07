@@ -1,0 +1,7 @@
+model:
+  name: swin_t
+  weights: IMAGENET1K_V1
+  num_classes: 10
+
+experiment:
+  name: swin_tiny

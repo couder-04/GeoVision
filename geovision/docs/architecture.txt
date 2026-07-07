@@ -1,0 +1,22 @@
+                 User
+                  │
+                  ▼
+            React Frontend
+                  │
+                  ▼
+            FastAPI Backend
+                  │
+        ┌─────────┴─────────┐
+        │                   │
+ Image Classification   Similarity Search
+        │                   │
+ EfficientNet          FAISS Index
+        │
+        ▼
+ Explainability
+ (GradCAM)
+
+        │
+        ▼
+ PostgreSQL
+ 

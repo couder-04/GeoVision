@@ -1,0 +1,7 @@
+model:
+  name: vit_b_16
+  weights: IMAGENET1K_V1
+  num_classes: 10
+
+experiment:
+  name: vit_b16

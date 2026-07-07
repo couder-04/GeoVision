@@ -1,0 +1,7 @@
+model:
+  name: efficientnet_b0
+  pretrained: true
+  num_classes: 10
+
+experiment:
+  name: efficientnet_b0

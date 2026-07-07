@@ -1,0 +1,10 @@
+model:
+  name: clip_vit_b32
+
+  pretrained: openai
+
+  mode: zero_shot
+  # zero_shot | linear_probe | finetune
+
+experiment:
+  name: clip_zero_shot

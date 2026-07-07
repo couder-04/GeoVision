@@ -1,0 +1,120 @@
+This is the order I’d build it in if I were developing this project from scratch. The idea is that each file depends only on files you’ve already completed, so you never get blocked.
+
+Step	File	Why now?	Depends on
+✅ 1	00_dataset_analysis.ipynb	Explore dataset, verify classes/splits.	None
+✅ 2	01_dataset_mean_std.ipynb	Compute normalization statistics.	Dataset
+✅3	configs/dataset.yaml	Dataset paths, image size, mean/std.	Mean & std
+✅4	configs/training.yaml	Global hyperparameters.	None
+✅5	configs/resnet18.yaml	Model-specific config.	Training config
+✅6	utils/seed.py	Reproducibility.	None
+✅7	utils/transforms.py	Train/validation augmentations.	Dataset config
+✅8	utils/dataset.py	Dataset class using config + transforms.	Transforms
+9	02_train.ipynb (setup only)	Load configs, create DataLoaders, visualize batches. No model yet.	Dataset
+10	utils/model_factory.py	Load pretrained models.	Config
+11	utils/logger.py	Logging before training starts.	None
+12	utils/metrics.py	Accuracy, Precision, Recall, F1.	None
+13	utils/checkpoint.py	Save/load best & last models.	Logger
+14	utils/trainer.py	Training + validation loops.	Model, Metrics, Checkpoint
+15	02_train.ipynb (complete)	Train ResNet18 end-to-end.	Everything above
+16	configs/efficientnet_b0.yaml	Add next model.	Training pipeline
+17	configs/efficientnetv2_s.yaml	Add next model.	Training pipeline
+18	configs/convnext_tiny.yaml	Add next model.	Training pipeline
+19	Train all four models	Generate experiment outputs.	Training notebook
+20	03_model_comparison.ipynb	Compare saved experiments.	Trained models
+21	04_gradcam.ipynb	Explain predictions.	Best model
+22	05_inference.ipynb	Single-image prediction.	Best checkpoint
+23	06_deployment.ipynb	ONNX/TorchScript/TensorRT export.	Best model
+
+⸻
+
+📌 Development Milestones
+
+Milestone 1 — Data Pipeline
+
+dataset.yaml
+training.yaml
+seed.py
+transforms.py
+dataset.py
+
+Goal: Create a train_loader and val_loader and display a batch of augmented images.
+
+⸻
+
+Milestone 2 — Training Engine
+
+model_factory.py
+logger.py
+metrics.py
+checkpoint.py
+trainer.py
+
+Goal: These utilities should be reusable and independent of the specific model.
+
+⸻
+
+Milestone 3 — First Model
+
+Train ResNet18 from start to finish.
+
+Verify that:
+
+* Best checkpoint is saved.
+* Last checkpoint is saved.
+* history.json is written.
+* TensorBoard logs appear.
+* Training log is generated.
+
+Once this works, freeze the training pipeline.
+
+⸻
+
+Milestone 4 — Benchmark
+
+Run the same pipeline with:
+
+* EfficientNet-B0
+* EfficientNetV2-S
+* ConvNeXt-Tiny
+
+Only the model config changes.
+
+⸻
+
+Milestone 5 — Analysis
+
+Compare:
+
+* Accuracy
+* Precision
+* Recall
+* F1-score
+* Training time
+* Inference latency
+* Parameter count
+
+⸻
+
+Milestone 6 — Explainability & Deployment
+
+Add:
+
+* Grad-CAM
+* Inference notebook
+* ONNX/TensorRT export (especially valuable for your Jetson Thor)
+
+⸻
+
+⭐ Important advice
+
+Don’t start writing trainer.py immediately.
+
+First, complete these in order:
+
+1. configs/dataset.yaml
+2. configs/training.yaml
+3. utils/transforms.py
+4. utils/dataset.py
+5. Verify that you can successfully create and inspect a DataLoader in 02_train.ipynb.
+
+Only after your data pipeline is working perfectly should you move on to the model, optimizer, and training loop. Most bugs in computer vision projects come from the data pipeline, so getting that foundation right will save you a lot of debugging later.

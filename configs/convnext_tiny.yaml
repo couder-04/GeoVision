@@ -1,0 +1,7 @@
+model:
+  name: convnext_tiny
+  pretrained: true
+  num_classes: 10
+
+experiment:
+  name: convnext_tiny

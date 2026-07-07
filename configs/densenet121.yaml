@@ -1,0 +1,7 @@
+model:
+  name: densenet121
+  pretrained: true
+  num_classes: 10
+
+experiment:
+  name: densenet121
