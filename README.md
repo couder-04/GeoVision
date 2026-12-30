@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.svg" width="100%" alt="GeoVision: Reading land use from satellite images" /></p>
+
 # GeoVision
 
 Land-use classification from satellite images, built on the [EuroSAT](https://github.com/phelber/EuroSAT) dataset (10 classes).
